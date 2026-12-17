@@ -1,0 +1,46 @@
+@import "tailwindcss";
+
+@theme {
+  --color-blue-900: #0b0d17;
+  --color-blue-300: #d0d6f9;
+  --color-white: #fff;
+
+  --font-bellefair: "Bellefair", serif;
+  --font-barlow: "Barlow Condensed", sans-serif;
+}
+
+@utility preset-1 {
+  @apply font-normal text-[9rem] leading-[171.9%] tracking-normal font-bellefair;
+}
+
+@utility preset-2 {
+  @apply font-normal text-[6.25rem] leading-[114.6%] tracking-normal font-bellefair;
+}
+
+@utility preset-3 {
+  @apply font-normal text-[3.5rem] leading-[64.2%] tracking-normal font-bellefair;
+}
+
+@utility preset-4 {
+  @apply font-normal text-[2rem] leading-[36.7%] tracking-normal font-bellefair;
+}
+
+@utility preset-5 {
+  @apply font-normal text-[1.75rem] leading-[33.6%] tracking-[4px] font-barlow;
+}
+
+@utility preset-6 {
+  @apply font-normal text-[1.75rem] leading-normal tracking-normal font-bellefair;
+}
+
+@utility preset-7 {
+  @apply font-normal text-sm leading-[16.8%] tracking-[2px] font-barlow;
+}
+
+@utility preset-8 {
+  @apply font-normal text-base leading-[19.2%] tracking-[2px] font-barlow;
+}
+
+@utility preset-9 {
+  @apply font-normal text-lg leading-[180%] tracking-normal font-barlow;
+}
