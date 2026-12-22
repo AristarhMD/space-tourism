@@ -6,11 +6,16 @@
   --color-white: #fff;
 
   --font-bellefair: "Bellefair", serif;
-  --font-barlow: "Barlow Condensed", sans-serif;
+  --font-barlow-cond: "Barlow Condensed", sans-serif;
+  --font-barlow: "Barlow", sans-serif;
 }
 
 @utility preset-1 {
-  @apply font-normal text-[9rem] leading-[171.9%] tracking-normal font-bellefair;
+  @apply font-normal text-[9rem] leading-normal tracking-normal font-bellefair;
+}
+
+@utility preset-1-m {
+  @apply font-normal text-[5rem] leading-normal tracking-normal font-bellefair;
 }
 
 @utility preset-2 {
@@ -25,22 +30,60 @@
   @apply font-normal text-[2rem] leading-[36.7%] tracking-normal font-bellefair;
 }
 
+@utility preset-4-m {
+  @apply font-normal text-lg leading-normal tracking-normal font-bellefair;
+}
+
 @utility preset-5 {
-  @apply font-normal text-[1.75rem] leading-[33.6%] tracking-[4px] font-barlow;
+  @apply font-normal text-[1.75rem] leading-normal tracking-[4px] font-barlow-cond;
 }
 
 @utility preset-6 {
   @apply font-normal text-[1.75rem] leading-normal tracking-normal font-bellefair;
 }
 
+@utility preset-6-m {
+  @apply font-normal text-base leading-normal tracking-[15%] font-barlow-cond;
+}
+
 @utility preset-7 {
-  @apply font-normal text-sm leading-[16.8%] tracking-[2px] font-barlow;
+  @apply font-normal text-sm leading-[16.8%] tracking-[2px] font-barlow-cond;
 }
 
 @utility preset-8 {
-  @apply font-normal text-base leading-[19.2%] tracking-[2px] font-barlow;
+  @apply font-normal text-base leading-[19.2%] tracking-[2px] font-barlow-cond;
+}
+
+@utility preset-8-m {
+  @apply font-normal text-base leading-normal tracking-[2px] font-barlow-cond;
 }
 
 @utility preset-9 {
   @apply font-normal text-lg leading-[180%] tracking-normal font-barlow;
+}
+
+@utility preset-9-m {
+  @apply font-normal text-[0.9375rem] leading-[180%] tracking-normal font-barlow;
+}
+
+@utility preset-9-t {
+  @apply font-normal text-base leading-[180%] tracking-normal font-barlow;
+}
+
+/* General */
+.section-width {
+  @apply w-[87.2%] md:w-[89.58%] xl:w-[77.08%];
+}
+
+/* Navbar */
+nav li {
+  @apply w-full;
+}
+
+nav a {
+  @apply flex gap-4 uppercase;
+}
+
+nav span {
+  @apply font-bold;
 }
