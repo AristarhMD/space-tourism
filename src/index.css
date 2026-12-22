@@ -51,7 +51,7 @@
 }
 
 @utility preset-8 {
-  @apply font-normal text-base leading-[19.2%] tracking-[2px] font-barlow-cond;
+  @apply font-normal text-base leading-normal tracking-[2px] font-barlow-cond;
 }
 
 @utility preset-8-m {
@@ -86,4 +86,12 @@ nav a {
 
 nav span {
   @apply font-bold;
+}
+
+@utility desktop-border {
+  @apply absolute content-[''] h-0.75 w-full bottom-0 left-0 bg-white;
+}
+
+@utility header-line {
+  @apply absolute content-[''] w-[38.88%] h-px bg-white/25 bottom-12 right-[51%];
 }

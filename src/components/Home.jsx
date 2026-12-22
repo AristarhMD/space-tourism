@@ -2,7 +2,7 @@ import { NavLink } from "react-router";
 
 export default function Home() {
   return (
-    <section className="pt-6 pb-35.75 md:py-32 h-auto ">
+    <section className="pt-6 pb-35.75 md:py-32 h-full ">
       <div className="section-width mx-auto flex flex-col xl:flex-row gap-30 md:gap-16.5 items-center xl:justify-between">
         <div className="mx-auto xl:ml-0 text-center xl:text-left flex flex-col xl:max-w-135 gap-6">
           <p className="preset-6-m md:preset-5 text-blue-300">

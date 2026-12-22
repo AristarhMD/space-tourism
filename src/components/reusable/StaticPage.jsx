@@ -57,8 +57,10 @@ export default function Header() {
   };
 
   return (
-    <main className={`${background} bg-cover bg-no-repeat min-h-full relative`}>
-      <header className="py-6 md:pl-10 xl:pl-16 mx-auto w-[87.2%] md:w-full  flex justify-between items-center">
+    <main
+      className={`${background} bg-cover bg-no-repeat min-h-screen relative`}
+    >
+      <header className="py-6 md:py-0 md:pl-10 xl:pl-16 xl:pt-10 mx-auto w-[87.2%] md:w-full  flex justify-between items-center xl:relative xl:after:header-line">
         <NavLink to="/">{logo}</NavLink>
         <button
           className={`${showMenu ? "hidden" : ""} cursor-pointer md:hidden`}
@@ -67,6 +69,7 @@ export default function Header() {
           {hamburgerIcon}
         </button>
 
+        {/* Mobile nav */}
         {showMenu && (
           <div className="fixed inset-0">
             <div className="absolute z-1 w-[67.73%] h-full right-0 pl-9 pt-10 flex flex-col gap-20 bg-blue-900/15 backdrop-blur-[80px]">
@@ -132,6 +135,52 @@ export default function Header() {
             </div>
           </div>
         )}
+
+        {/* Tablet / Desktop nav */}
+        <nav className="hidden md:flex h-24 px-10 xl:pl-39.75 xl:pr-16 bg-white/5 backdrop-blur-[80px]">
+          <ul className="preset-8 text-white flex justify-center items-center gap-12">
+            <li className="h-full flex items-center relative">
+              <NavLink
+                to="/"
+                className={({ isActive }) =>
+                  isActive ? " after:desktop-border" : ""
+                }
+              >
+                <span>00</span>Home
+              </NavLink>
+            </li>
+            <li className="h-full flex items-center relative">
+              <NavLink
+                to="/destination"
+                className={({ isActive }) =>
+                  isActive ? " after:desktop-border" : ""
+                }
+              >
+                <span>01</span>Destination
+              </NavLink>
+            </li>
+            <li className="h-full flex items-center relative">
+              <NavLink
+                to="/crew"
+                className={({ isActive }) =>
+                  isActive ? "after:desktop-border" : ""
+                }
+              >
+                <span>02</span>Crew
+              </NavLink>
+            </li>
+            <li className="h-full flex items-center relative">
+              <NavLink
+                to="/technology"
+                className={({ isActive }) =>
+                  isActive ? " after:desktop-border" : ""
+                }
+              >
+                <span>03</span>Technology
+              </NavLink>
+            </li>
+          </ul>
+        </nav>
       </header>
       <Outlet />
     </main>
