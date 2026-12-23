@@ -71,8 +71,8 @@ export default function Header() {
 
         {/* Mobile nav */}
         {showMenu && (
-          <div className="fixed inset-0">
-            <div className="absolute z-1 w-[67.73%] h-full right-0 pl-9 pt-10 flex flex-col gap-20 bg-blue-900/15 backdrop-blur-[80px]">
+          <div className="fixed inset-0 z-10">
+            <div className="absolute  w-[67.73%] h-full right-0 pl-9 pt-10 flex flex-col gap-20 bg-blue-900/15 backdrop-blur-[80px]">
               <button
                 className="cursor-pointer ml-auto mr-6"
                 onClick={handleMobileMenu}

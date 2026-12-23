@@ -4,7 +4,6 @@ import data from "../../data.json";
 export default function DestinationCarousel() {
   const [activeSlide, setActiveSlide] = useState(0);
   const destinations = data.destinations;
-  console.log(destinations);
 
   const handleChangeSlide = (idx) => {
     setActiveSlide(idx);
@@ -19,13 +18,13 @@ export default function DestinationCarousel() {
             className="flex flex-row-reverse transition-all ease-initial duration-300"
             style={{ transform: `translateX(${activeSlide * 100}%)` }}
           >
-            {destinations.map((destination) => (
+            {destinations.map((destination, idx) => (
               <img
                 key={destination.name}
                 src={destination.images.webp}
                 alt={destination.name}
                 srcSet={destination.images.png}
-                className="w-full h-full shrink-0"
+                className={`w-full h-full shrink-0 ${activeSlide === idx ? "opacity-100 scale-100" : "opacity-0 scale-0"} transition-all ease-initial duration-400`}
               />
             ))}
           </div>
@@ -52,8 +51,11 @@ export default function DestinationCarousel() {
             className="flex flex-row-reverse transition-all ease-initial duration-300 "
             style={{ transform: `translateX(${activeSlide * 100}%)` }}
           >
-            {destinations.map((destination) => (
-              <div className="w-full h-full shrink-0 text-center xl:text-left flex flex-col gap-4">
+            {destinations.map((destination, idx) => (
+              <div
+                key={idx}
+                className="w-full h-full shrink-0 text-center xl:text-left flex flex-col gap-4"
+              >
                 <h2 className="preset-2-m md:preset-2 text-white uppercase">
                   {destination.name}
                 </h2>
@@ -75,8 +77,11 @@ export default function DestinationCarousel() {
               className="flex flex-row-reverse transition-all ease-initial duration-300"
               style={{ transform: `translateX(${activeSlide * 100}%)` }}
             >
-              {destinations.map((destination) => (
-                <div className="w-full h-full shrink-0 text-center flex flex-col gap-4 preset-6 text-white uppercase xl:text-left xl:pr-10">
+              {destinations.map((destination, idx) => (
+                <div
+                  key={idx}
+                  className="w-full h-full shrink-0 text-center flex flex-col gap-4 preset-6 text-white uppercase xl:text-left xl:pr-10"
+                >
                   <p>{destination.distance}</p>
                 </div>
               ))}
@@ -89,8 +94,11 @@ export default function DestinationCarousel() {
               className="flex flex-row-reverse transition-all ease-initial duration-300"
               style={{ transform: `translateX(${activeSlide * 100}%)` }}
             >
-              {destinations.map((destination) => (
-                <div className="w-full h-full shrink-0 text-center flex flex-col gap-4 preset-6 text-white uppercase xl:text-left">
+              {destinations.map((destination, idx) => (
+                <div
+                  key={idx}
+                  className="w-full h-full shrink-0 text-center flex flex-col gap-4 preset-6 text-white uppercase xl:text-left"
+                >
                   <p>{destination.travel}</p>
                 </div>
               ))}
