@@ -37,7 +37,7 @@ export default function DestinationCarousel() {
           {destinations.map((destination, idx) => (
             <li
               key={destination.name}
-              className={`h-full cursor-pointer ${idx === activeSlide ? "border-b-[3px] border-white" : ""}`}
+              className={`h-full cursor-pointer ${idx === activeSlide ? "border-b-[3px] border-white" : "border-b-[3px] border-transparent hover:border-white/50"}`}
               onClick={() => handleChangeSlide(idx)}
             >
               {destination.name}

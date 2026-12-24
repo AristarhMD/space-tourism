@@ -112,6 +112,9 @@ nav span {
 @utility desktop-border {
   @apply absolute content-[''] h-0.75 w-full bottom-0 left-0 bg-white;
 }
+@utility desktop-border-hover {
+  @apply absolute content-[''] h-0.75 w-full bottom-0 left-0 bg-white/50;
+}
 
 @utility header-line {
   @apply absolute content-[''] w-[38.88%] h-px bg-white/25 bottom-12 right-[51%];

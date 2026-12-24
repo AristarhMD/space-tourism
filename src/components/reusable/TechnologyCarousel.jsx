@@ -42,7 +42,7 @@ export default function TechnologyCarousel() {
           {technology.map((_, idx) => (
             <li
               key={idx}
-              className={`cursor-pointer size-10 md:size-14 xl:size-20 border border-white/25 rounded-full flex items-center justify-center ${idx === activeSlide ? "bg-white border-white text-blue-900" : "text-white"}`}
+              className={`cursor-pointer size-10 md:size-14 xl:size-20 border border-white/25 rounded-full flex items-center justify-center ${idx === activeSlide ? "bg-white border-white text-blue-900" : "text-white hover:border-white"}`}
               onClick={() => handleChangeSlide(idx)}
             >
               <button className="cursor-pointer">{idx + 1}</button>

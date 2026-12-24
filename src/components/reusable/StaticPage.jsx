@@ -87,7 +87,7 @@ export default function Header() {
                       className={({ isActive }) =>
                         isActive
                           ? "border-r-[3px] border-white"
-                          : "border-r-[3px] border-transparent "
+                          : "border-r-[3px] border-transparent hover:border-white/50"
                       }
                     >
                       <span>00</span>Home
@@ -99,7 +99,7 @@ export default function Header() {
                       className={({ isActive }) =>
                         isActive
                           ? "border-r-[3px] border-white"
-                          : "border-r-[3px] border-transparent "
+                          : "border-r-[3px] border-transparent hover:border-white/50"
                       }
                     >
                       <span>01</span>Destination
@@ -111,7 +111,7 @@ export default function Header() {
                       className={({ isActive }) =>
                         isActive
                           ? "border-r-[3px] border-white"
-                          : "border-r-[3px] border-transparent "
+                          : "border-r-[3px] border-transparent hover:border-white/50"
                       }
                     >
                       <span>02</span>Crew
@@ -124,7 +124,7 @@ export default function Header() {
                       className={({ isActive }) =>
                         isActive
                           ? "border-r-[3px] border-white"
-                          : "border-r-[3px] border-transparent "
+                          : "border-r-[3px] border-transparent hover:border-white/50"
                       }
                     >
                       <span>03</span>Technology
@@ -143,7 +143,9 @@ export default function Header() {
               <NavLink
                 to="/"
                 className={({ isActive }) =>
-                  isActive ? " after:desktop-border" : ""
+                  isActive
+                    ? " after:desktop-border"
+                    : "hover:after:desktop-border-hover"
                 }
               >
                 <span>00</span>Home
@@ -153,7 +155,9 @@ export default function Header() {
               <NavLink
                 to="/destination"
                 className={({ isActive }) =>
-                  isActive ? " after:desktop-border" : ""
+                  isActive
+                    ? " after:desktop-border"
+                    : "hover:after:desktop-border-hover"
                 }
               >
                 <span>01</span>Destination
@@ -163,7 +167,9 @@ export default function Header() {
               <NavLink
                 to="/crew"
                 className={({ isActive }) =>
-                  isActive ? "after:desktop-border" : ""
+                  isActive
+                    ? "after:desktop-border"
+                    : "hover:after:desktop-border-hover"
                 }
               >
                 <span>02</span>Crew
@@ -173,7 +179,9 @@ export default function Header() {
               <NavLink
                 to="/technology"
                 className={({ isActive }) =>
-                  isActive ? " after:desktop-border" : ""
+                  isActive
+                    ? " after:desktop-border"
+                    : "hover:after:desktop-border-hover"
                 }
               >
                 <span>03</span>Technology
