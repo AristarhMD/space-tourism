@@ -4,7 +4,6 @@ import data from "../../data.json";
 export default function CrewCarousel() {
   const [activeSlide, setActiveSlide] = useState(0);
   const crew = data.crew;
-  console.log(crew);
 
   const handleSlideChange = (idx) => setActiveSlide(idx);
 
@@ -39,6 +38,7 @@ export default function CrewCarousel() {
         <div className="flex gap-4 items-center justify-center xl:justify-start xl:mb-12">
           {crew.map((_, idx) => (
             <button
+              key={idx}
               className={`cursor-pointer size-2.5 xl:size-4 rounded-full bg-white ${idx === activeSlide ? "opacity-100" : "opacity-17 hover:opacity-50"} `}
               onClick={() => handleSlideChange(idx)}
             ></button>
