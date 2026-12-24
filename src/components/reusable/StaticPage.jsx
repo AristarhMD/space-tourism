@@ -71,7 +71,10 @@ export default function Header() {
 
         {/* Mobile nav */}
         {showMenu && (
-          <div className="fixed inset-0 z-10">
+          <div
+            className="fixed inset-0 z-10"
+            onClick={() => setShowMenu(false)}
+          >
             <div className="absolute  w-[67.73%] h-full right-0 pl-9 pt-10 flex flex-col gap-20 bg-blue-900/15 backdrop-blur-[80px]">
               <button
                 className="cursor-pointer ml-auto mr-6"
@@ -89,6 +92,7 @@ export default function Header() {
                           ? "border-r-[3px] border-white"
                           : "border-r-[3px] border-transparent hover:border-white/50"
                       }
+                      onClick={() => setShowMenu(false)}
                     >
                       <span>00</span>Home
                     </NavLink>
@@ -101,6 +105,7 @@ export default function Header() {
                           ? "border-r-[3px] border-white"
                           : "border-r-[3px] border-transparent hover:border-white/50"
                       }
+                      onClick={() => setShowMenu(false)}
                     >
                       <span>01</span>Destination
                     </NavLink>
@@ -113,12 +118,12 @@ export default function Header() {
                           ? "border-r-[3px] border-white"
                           : "border-r-[3px] border-transparent hover:border-white/50"
                       }
+                      onClick={() => setShowMenu(false)}
                     >
                       <span>02</span>Crew
                     </NavLink>
                   </li>
                   <li>
-                    {" "}
                     <NavLink
                       to="/technology"
                       className={({ isActive }) =>
@@ -126,6 +131,7 @@ export default function Header() {
                           ? "border-r-[3px] border-white"
                           : "border-r-[3px] border-transparent hover:border-white/50"
                       }
+                      onClick={() => setShowMenu(false)}
                     >
                       <span>03</span>Technology
                     </NavLink>

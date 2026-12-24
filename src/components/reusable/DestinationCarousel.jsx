@@ -3,16 +3,48 @@ import data from "../../data.json";
 
 export default function DestinationCarousel() {
   const [activeSlide, setActiveSlide] = useState(0);
+  const [touchStart, setTouchStart] = useState(null);
+  const [touchEnd, setTouchEnd] = useState(null);
+  const minSwipeDistance = 50;
   const destinations = data.destinations;
 
   const handleChangeSlide = (idx) => {
     setActiveSlide(idx);
   };
 
+  const onTouchStart = (e) => {
+    setTouchEnd(null);
+    setTouchStart(e.targetTouches[0].clientX);
+  };
+
+  const onTouchMove = (e) => setTouchEnd(e.targetTouches[0].clientX);
+
+  const onTouchEnd = () => {
+    if (!touchStart || !touchEnd) return;
+    const distance = touchStart - touchEnd;
+    const isLeftSwipe = distance > minSwipeDistance;
+    const isRightSwipe = distance < -minSwipeDistance;
+    if (isLeftSwipe) {
+      activeSlide === destinations.length - 1
+        ? setActiveSlide(0)
+        : setActiveSlide((prev) => prev + 1);
+    }
+    if (isRightSwipe) {
+      activeSlide === 0
+        ? setActiveSlide(destinations.length - 1)
+        : setActiveSlide((prev) => prev - 1);
+    }
+  };
+
   return (
     <div className="flex flex-col xl:flex-row xl:items-center xl:justify-center gap-8 w-full xl:h-183.5">
       {/* Images div */}
-      <div className="xl:w-1/2">
+      <div
+        className="xl:w-1/2"
+        onTouchStart={onTouchStart}
+        onTouchMove={onTouchMove}
+        onTouchEnd={onTouchEnd}
+      >
         <div className="mx-auto size-37.5 md:size-75 xl:size-120 my-6.5 md:my-10.5 xl:my-0 overflow-hidden">
           <div
             className="flex flex-row-reverse transition-all ease-initial duration-300"
@@ -46,7 +78,12 @@ export default function DestinationCarousel() {
         </ul>
 
         {/* Description of the slide */}
-        <div className="overflow-hidden">
+        <div
+          className="overflow-hidden"
+          onTouchStart={onTouchStart}
+          onTouchMove={onTouchMove}
+          onTouchEnd={onTouchEnd}
+        >
           <div
             className="flex flex-row-reverse transition-all ease-initial duration-300 "
             style={{ transform: `translateX(${activeSlide * 100}%)` }}

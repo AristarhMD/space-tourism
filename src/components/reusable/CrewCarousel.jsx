@@ -3,13 +3,45 @@ import data from "../../data.json";
 
 export default function CrewCarousel() {
   const [activeSlide, setActiveSlide] = useState(0);
+  const [touchStart, setTouchStart] = useState(null);
+  const [touchEnd, setTouchEnd] = useState(null);
+  const minSwipeDistance = 50;
   const crew = data.crew;
+
+  const onTouchStart = (e) => {
+    setTouchEnd(null);
+    setTouchStart(e.targetTouches[0].clientX);
+  };
+
+  const onTouchMove = (e) => setTouchEnd(e.targetTouches[0].clientX);
+
+  const onTouchEnd = () => {
+    if (!touchStart || !touchEnd) return;
+    const distance = touchStart - touchEnd;
+    const isLeftSwipe = distance > minSwipeDistance;
+    const isRightSwipe = distance < -minSwipeDistance;
+    if (isLeftSwipe) {
+      activeSlide === crew.length - 1
+        ? setActiveSlide(0)
+        : setActiveSlide((prev) => prev + 1);
+    }
+    if (isRightSwipe) {
+      activeSlide === 0
+        ? setActiveSlide(crew.length - 1)
+        : setActiveSlide((prev) => prev - 1);
+    }
+  };
 
   const handleSlideChange = (idx) => setActiveSlide(idx);
 
   return (
     <div className="w-full flex flex-col xl:flex-row gap-8 md:gap-12 xl:gap-8 xl:justify-between xl:h-183.5">
-      <div className="flex flex-col gap-6 xl:gap-10 xl:min-w-134.75 xl:max-w-1/2 xl:justify-between">
+      <div
+        className="flex flex-col gap-6 xl:gap-10 xl:min-w-134.75 xl:max-w-1/2 xl:justify-between "
+        onTouchStart={onTouchStart}
+        onTouchMove={onTouchMove}
+        onTouchEnd={onTouchEnd}
+      >
         <article className="overflow-hidden xl:h-full xl:flex xl:items-center">
           <div
             className="mx-auto flex flex-row-reverse md:w-[74.42%] xl:w-full transition-all ease-in-out duration-300 "
@@ -47,7 +79,12 @@ export default function CrewCarousel() {
       </div>
 
       {/* Image of the person */}
-      <aside className="relative overflow-hidden xl:basis-134.75">
+      <aside
+        className="relative overflow-hidden xl:basis-134.75"
+        onTouchStart={onTouchStart}
+        onTouchMove={onTouchMove}
+        onTouchEnd={onTouchEnd}
+      >
         <div
           className="mx-7 flex flex-row-reverse items-end transition-all ease-in-out duration-300 h-87.5 md:h-125.75 xl:h-auto xl:pb-7"
           style={{ transform: `translateX(${activeSlide * 100}%)` }}

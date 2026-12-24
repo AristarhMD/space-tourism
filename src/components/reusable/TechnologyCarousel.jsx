@@ -3,14 +3,47 @@ import data from "../../data.json";
 
 export default function TechnologyCarousel() {
   const [activeSlide, setActiveSlide] = useState(0);
+  const [touchStart, setTouchStart] = useState(null);
+  const [touchEnd, setTouchEnd] = useState(null);
+  const minSwipeDistance = 50;
+
   const technology = data.technology;
 
   const handleChangeSlide = (idx) => setActiveSlide(idx);
 
+  const onTouchStart = (e) => {
+    setTouchEnd(null);
+    setTouchStart(e.targetTouches[0].clientX);
+  };
+
+  const onTouchMove = (e) => setTouchEnd(e.targetTouches[0].clientX);
+
+  const onTouchEnd = () => {
+    if (!touchStart || !touchEnd) return;
+    const distance = touchStart - touchEnd;
+    const isLeftSwipe = distance > minSwipeDistance;
+    const isRightSwipe = distance < -minSwipeDistance;
+    if (isLeftSwipe) {
+      activeSlide === technology.length - 1
+        ? setActiveSlide(0)
+        : setActiveSlide((prev) => prev + 1);
+    }
+    if (isRightSwipe) {
+      activeSlide === 0
+        ? setActiveSlide(technology.length - 1)
+        : setActiveSlide((prev) => prev - 1);
+    }
+  };
+
   return (
     <div className="flex flex-col xl:flex-row-reverse xl:items-center xl:h-183.5 xl:ml-[11.45%] gap-8 overflow-hidden">
       {/* Images */}
-      <div className="overflow-hidden xl:w-[47.68%]">
+      <div
+        className="overflow-hidden xl:w-[47.68%]"
+        onTouchStart={onTouchStart}
+        onTouchMove={onTouchMove}
+        onTouchEnd={onTouchEnd}
+      >
         <div
           className="flex flex-row-reverse items-center h-64.5 md:h-89.25 xl:h-auto transition-all ease-in-out duration-300"
           style={{ transform: `translateX(${activeSlide * 100}%)` }}
@@ -51,7 +84,12 @@ export default function TechnologyCarousel() {
         </ul>
 
         {/* Info */}
-        <div className="overflow-hidden md:w-[74.41%] xl:w-full">
+        <div
+          className="overflow-hidden md:w-[74.41%] xl:w-full"
+          onTouchStart={onTouchStart}
+          onTouchMove={onTouchMove}
+          onTouchEnd={onTouchEnd}
+        >
           <div
             className="flex transition-all duration-300 ease-in-out flex-row-reverse"
             style={{ transform: `translateX(${activeSlide * 100}%)` }}
