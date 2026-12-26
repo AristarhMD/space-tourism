@@ -225,7 +225,6 @@ const onTouchEnd = () => {
   - Both `react-router` and `react-router-dom` are installed, but only `react-router` is imported, so `react-router-dom` can be removed.
 - **Code duplication** – the three carousels repeat the same slide state and swipe logic. A `useSwipeSlider(length)` hook would remove it. The four nearly identical `NavLink`s (twice, for the mobile and the desktop navigation) could be generated from an array, and the chain of `if`s for the background could be a lookup object keyed by path.
 - **Fixed heights** – several containers use fixed heights (`xl:h-183.5`, and `h-40.5` on the crew bio), which could clip longer text or larger text sizes.
-- **Favicon** – `index.html` points to `/favicon.svg`, which doesn't exist. The provided `favicon-32x32.png` in `public/assets` isn't used.
 - **Cleanup** – remove the unused icon files in `public/assets/shared` (the logo and icons are inlined in `StaticPage.jsx`), and merge `preset-8` and `preset-8-m`, which are identical.
 
 ### Useful resources
