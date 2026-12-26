@@ -53,9 +53,9 @@ export default function DestinationCarousel() {
             {destinations.map((destination, idx) => (
               <img
                 key={destination.name}
-                src={destination.images.webp}
+                src={destination.images.png}
                 alt={destination.name}
-                srcSet={destination.images.png}
+                srcSet={destination.images.webp}
                 className={`w-full h-full shrink-0 ${activeSlide === idx ? "opacity-100 scale-100" : "opacity-0 scale-0"} transition-all ease-initial duration-400`}
               />
             ))}
